@@ -1,8 +1,8 @@
 # @strollerapp/react-native-media-performance-class
 
-Read an Android device's Media Performance Class from React Native, to decide how much video work it can take.
+Read an Android device's Media Performance Class from React Native, to decide how much video work it can take, and check other device capabilities such as Vulkan 1.1 support.
 
-Android only. On iOS and web it resolves `0` and nothing throws.
+Android only. On iOS and web `getMediaPerformanceClass` resolves `0`, `checkIsVulkan11Supported` returns `false` and nothing throws.
 
 ## What is Media Performance Class?
 
@@ -37,6 +37,10 @@ The higher of the class the device declares and the estimate from Google Play se
 The library asks Play services when React Native starts and stores the answer on the device together with the build fingerprint. Once Play services has answered, later launches resolve at once from the stored answer, which is refreshed in the background for the next launch. Until then (on the first launch after install, after a system update, or after a backup was restored onto another device) the call waits up to one second for Play services and then falls back to the declared class (often `0`); a late answer is still stored. If Play services never answers, every launch waits up to that second. Devices without Google Play services resolve the declared class, or an earlier stored answer, at once.
 
 All work runs off the main and JS threads.
+
+### `checkIsVulkan11Supported(): boolean`
+
+Whether the device supports Vulkan 1.1 or later, from [`PackageManager.hasSystemFeature`](https://developer.android.com/reference/android/content/pm/PackageManager#hasSystemFeature(java.lang.String,%20int)) with [`FEATURE_VULKAN_HARDWARE_VERSION`](https://developer.android.com/reference/android/content/pm/PackageManager#FEATURE_VULKAN_HARDWARE_VERSION). Some libraries need it, for example Skia's Graphite backend, whose `uses-feature` manifest entry hides the app on Google Play for devices without it. Synchronous, because the answer comes from a cached system lookup. iOS and web return `false`.
 
 ## Requirements
 

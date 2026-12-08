@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { getMediaPerformanceClass } from '@strollerapp/react-native-media-performance-class';
+import {
+  checkIsVulkan11Supported,
+  getMediaPerformanceClass,
+} from '@strollerapp/react-native-media-performance-class';
 
 const ANDROID_12 = 31;
 
@@ -14,6 +17,7 @@ function describeClass(value: number) {
 
 export default function App() {
   const [performanceClass, setPerformanceClass] = useState<number | null>(null);
+  const [isVulkan11Supported] = useState(checkIsVulkan11Supported);
 
   useEffect(() => {
     getMediaPerformanceClass().then(setPerformanceClass);
@@ -28,6 +32,10 @@ export default function App() {
       {performanceClass == null ? null : (
         <Text style={styles.summary}>{describeClass(performanceClass)}</Text>
       )}
+      <Text style={[styles.label, styles.section]}>Vulkan 1.1</Text>
+      <Text style={styles.value}>
+        {isVulkan11Supported ? 'Supported' : 'Not supported'}
+      </Text>
     </View>
   );
 }
@@ -50,5 +58,8 @@ const styles = StyleSheet.create({
   summary: {
     fontSize: 16,
     textAlign: 'center',
+  },
+  section: {
+    marginTop: 24,
   },
 });

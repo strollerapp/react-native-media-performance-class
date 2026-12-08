@@ -12,3 +12,16 @@ export function getMediaPerformanceClass(): Promise<number> {
 
   return NativeMediaPerformanceClass.getMediaPerformanceClass();
 }
+
+/**
+ * Whether the device supports Vulkan 1.1 or later, the version libraries such
+ * as Skia's Graphite backend require on Android. Returns `false` on other
+ * platforms.
+ */
+export function checkIsVulkan11Supported(): boolean {
+  if (NativeMediaPerformanceClass == null) {
+    return false;
+  }
+
+  return NativeMediaPerformanceClass.checkIsVulkan11Supported();
+}

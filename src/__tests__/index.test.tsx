@@ -28,3 +28,19 @@ describe('getMediaPerformanceClass', () => {
     expect(getMediaPerformanceClass).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('checkIsVulkan11Supported', () => {
+  it('returns false without a native module (iOS, web)', () => {
+    const lib = loadWithNativeModule(null);
+
+    expect(lib.checkIsVulkan11Supported()).toBe(false);
+  });
+
+  it('returns the value from the native module (Android)', () => {
+    const checkIsVulkan11Supported = jest.fn(() => true);
+    const lib = loadWithNativeModule({ checkIsVulkan11Supported });
+
+    expect(lib.checkIsVulkan11Supported()).toBe(true);
+    expect(checkIsVulkan11Supported).toHaveBeenCalledTimes(1);
+  });
+});
